@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Benford persistence (MathDB 373701): no natural density, and the persistent measure is asymptotic to 12/(pi^2 ln N)"
+  description: >-
+    A base b > 1 is persistent at depth N (Hyman, Cor. 3.16) when some
+    continued-fraction denominator q_k <= N of log10 b is followed by a partial
+    quotient with a_{k+1} q_k > N ln N. Hyman's Conjecture 3.17 asserts that the
+    persistent bases have natural density 1/12. This formalization proves that
+    for every fixed N >= 3 the persistent bases have no natural density, so the
+    conjecture fails as stated. It also proves that the Lebesgue measure of the
+    persistent rotation numbers in (0,1) lies between 2S(N)/(N(ln N + 2)) and
+    2S(N)/(N ln N), where S(N) = sum over q <= N of phi(q)/q, and hence is
+    asymptotic to 12/(pi^2 ln N) and tends to 0, and that the logarithmic density of the
+    persistent bases equals that measure (so it is also asymptotic to 12/(pi^2 ln N), not 1/12).
+    For a prime p, the share of persistent rotation numbers whose p-th multiple is also
+    persistent tends to 2/(p+1).
+    Two further results: Hyman's
+    convergent class is empty for N >= 8, and partial quotients bounded by
+    A <= ln N exclude persistence.
+  authors:
+    - "Kanishk Sachan"
+    - "Akshita Srivastava"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Kanishk Sachan"
+
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11K50", "11A55", "11B05"]
+
+sources:
+  - title: "Persistence density of Benford sequences: no natural density, and the persistent measure ~ 12/(pi^2 ln N)"
+    type: original-proof
+    relationship: other
+    note: >-
+      The two-sided measure bound, the 12/(pi^2 ln N) asymptotic, the emptiness
+      of the convergent class and the bounded-quotient remark are first
+      presented in this project.
+  - title: "Why Eight Percent of Benford Sequences Never Converge (arXiv 2603.18243), Corollary 3.16 and Conjecture 3.17"
+    authors:
+      - "James M. Hyman"
+    id: "arXiv:2603.18243"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2603.18243"
+    relationship: background
+    note: "Source of the persistence criterion and of the conjecture that is refuted here."
+    license: "unknown"
+    author_endorsement: not-contacted
+  - title: "Principia Math harness solution of MathDB 373701 (Theorem 1: no natural density)"
+    id: "https://mathdb.com/p/373701"
+    type: "AI-generated solution"
+    location: "https://principia-math.com/projects/ec82fadda62e9dd0b8098dd8fcb2943d"
+    relationship: other
+    note: >-
+      `no_natural_density` formalizes Theorem 1 of this solution (the J+ interval
+      and the golden-ratio cylinder). `Benford373701/Problem.lean` is adapted from
+      the harness module mathdb/Principia/MathDB/Problem373701.lean in
+      PrincipiaMathOrg/math-solutions.
+    license: "unknown"
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/PrincipiaMathOrg/math-solutions/blob/main/mathdb/Principia/MathDB/Problem373701.lean"
+    relationship: builds-on
+    note: "The persistence definitions and the cylinder lemmas start from this module."
+
+status:
+  scope: >-
+    Ten statements, all proved: NoNaturalDensity, MeasureUpper, MeasureLower,
+    MeasureTendsToZero, MeasureAsymptotic, LogDensityEq (Theorem A),
+    OscillationLower (the natural density fails by order 1/(N ln N)),
+    PowersInherit (for prime p the share of persistent theta with p*theta
+    persistent tends to 2/(p+1)), ConvergentEmpty and BoundedNeverPersistent (definitions in
+    Benford373701/Statements.lean). Not formalized: the partial answer to Task 5
+    on growing depth N(B), the oscillation upper bound and the exact oscillation law.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: "Claude Code agent writing Lean 4 against Mathlib, checked with lake and the comparator; humans directed the work and reviewed statements"
+      cost:
+        wall_time: "about one day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Module-by-module: statements first, then the bridge to Mathlib continued fractions, upper and lower bounds, the asymptotic, and the density refutation."
+  spend_usd: "subscription-based"
+  notes: >-
+    The statement surface was written and audited by the team against Hyman's
+    text and reference code before proofs began. Proofs were developed by the
+    agent and checked by Lean; a second agent reviewed the statements.
+
+fidelity:
+  divergences: >-
+    Natural logarithm in the persistence criterion (Hyman's reference code uses
+    ln; the paper leaves the base unstated). The quotient sequence pq has a
+    placeholder value at index 0 that qden never reads. Rational rotation numbers
+    (powers of 10 among bases) are non-persistent by convention; they form a
+    null set and a density-zero set of bases. The density denominator is B - 1,
+    as in Conjecture 3.17.
+
+review:
+  status: "self-assessed, with an independent agent review of the statements"
+  reviewers:
+    - "Akshita Srivastava"
+  notes: >-
+    Each statement was checked against Cor. 3.16 and Conj. 3.17 and against the
+    AI solution's Theorem 1. The numerical predictions were cross-checked by exact
+    computation at N = 10^4.
+
+alignment:
+  namespace: "MathDB373701"
+  statements:
+    - source: "Conjecture 3.17 refuted (AI solution, Theorem 1)"
+      lean: "MathDB373701.no_natural_density"
+      module: "Challenge"
+      status: proved
+      note: "For every fixed N >= 3 the persistent bases have no natural density."
+    - source: "New: upper bound"
+      lean: "MathDB373701.measure_upper"
+      module: "Challenge"
+      status: proved
+      note: "Measure of persistent rotation numbers <= 2S(N)/(N ln N)."
+    - source: "New: lower bound"
+      lean: "MathDB373701.measure_lower"
+      module: "Challenge"
+      status: proved
+      note: "For N >= 8, measure >= 2S(N)/(N(ln N + 2))."
+    - source: "New: measure tends to zero"
+      lean: "MathDB373701.measure_tendsto_zero"
+      module: "Challenge"
+      status: proved
+      note: "Follows from the upper bound and S(N) <= N."
+    - source: "New: asymptotic (Task 4)"
+      lean: "MathDB373701.measure_asymptotic"
+      module: "Challenge"
+      status: proved
+      note: "Measure times ln N tends to 12/pi^2."
+    - source: "New: Theorem A, logarithmic density equals the measure"
+      lean: "MathDB373701.log_density_eq"
+      module: "Challenge"
+      status: proved
+      note: "Null-frontier sets are log-equidistributed; the persistent set's frontier is rational."
+    - source: "New: the natural density oscillates by order 1/(N ln N)"
+      lean: "MathDB373701.oscillation_lower"
+      module: "Challenge"
+      status: proved
+      note: "q = 1 arcs force a jump of (1 - 10^-L1)(1 - r); lower natural density <= log density (Abel) = lambda by Theorem A."
+    - source: "New: Cor. 3.16 convergent class is empty"
+      lean: "MathDB373701.convergent_empty"
+      module: "Challenge"
+      status: proved
+      note: "For N >= 8 no irrational meets the CONV criterion."
+    - source: "Remark: bounded partial quotients"
+      lean: "MathDB373701.bounded_never_persistent"
+      module: "Challenge"
+      status: proved
+      note: "All partial quotients <= A <= ln N implies not persistent."
+    - source: "New: powers inherit persistence (prime exponent)"
+      lean: "MathDB373701.powers_inherit"
+      module: "Challenge"
+      status: proved
+      note: "Measure of persistent theta with p*theta persistent, over the persistent measure, tends to 2/(p+1); arc inclusions plus a contraction for the sum over multiples of p."
+
+acknowledgements: "Mathlib, Lean 4, the Principia Math harness and its MathDB 373701 solution, and the PrincipiaTemplate."

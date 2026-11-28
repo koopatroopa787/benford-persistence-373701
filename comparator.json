@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MathDB373701.no_natural_density",
+    "MathDB373701.measure_upper",
+    "MathDB373701.measure_lower",
+    "MathDB373701.measure_tendsto_zero",
+    "MathDB373701.measure_asymptotic",
+    "MathDB373701.convergent_empty",
+    "MathDB373701.bounded_never_persistent",
+    "MathDB373701.log_density_eq",
+    "MathDB373701.oscillation_lower",
+    "MathDB373701.powers_inherit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
