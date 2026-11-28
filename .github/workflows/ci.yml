@@ -60,6 +60,9 @@ jobs:
     name: Build API documentation
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The API docs are a convenience, not part of verification; doc-gen4 over the Mathlib import
+    # closure can exhaust the hosted runner's memory, so a docs failure does not fail the workflow.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -69,6 +72,12 @@ jobs:
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
           build: false
+      - name: Add swap for doc-gen4
+        run: |
+          sudo fallocate -l 12G /mnt/docswap
+          sudo chmod 600 /mnt/docswap
+          sudo mkswap /mnt/docswap >/dev/null
+          sudo swapon /mnt/docswap
       - name: Build doc-gen4 output
         working-directory: docbuild
         env:
