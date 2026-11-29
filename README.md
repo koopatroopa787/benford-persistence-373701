@@ -3,6 +3,8 @@
 Lean 4 / Mathlib formalization for the Principia Math project
 [MathDB 373701](https://principia-math.com/projects/ec82fadda62e9dd0b8098dd8fcb2943d), by Kanishk Sachan and Akshita.
 
+The accompanying paper is [paper/benford-persistence-373701.pdf](paper/benford-persistence-373701.pdf).
+
 Hyman (arXiv 2603.18243, Cor. 3.16 and Conj. 3.17) conjectured that the integer bases whose Benford
 sequences persist have natural density 1/12. Ten statements are proved here:
 
