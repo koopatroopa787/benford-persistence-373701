@@ -1,0 +1,453 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>The Vanishing Eight Percent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with full-width "instrument" panels where the math becomes live. */
+:root{
+  --bg:#F6F7FA; --surface:#FFFFFF; --ink:#141A2E; --muted:#5B6378; --line:#DDE1EA;
+  --accent:#2747D8; --pers:#C2410C; --trans:#0F766E; --soft:#EEF1F8;
+  --display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1120; --surface:#151A2C; --ink:#E7EAF3; --muted:#98A0B5; --line:#283049;
+  --accent:#7D93FF; --pers:#FB8A4C; --trans:#3CC4B4; --soft:#1B2136; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0D1120; --surface:#151A2C; --ink:#E7EAF3; --muted:#98A0B5; --line:#283049;
+  --accent:#7D93FF; --pers:#FB8A4C; --trans:#3CC4B4; --soft:#1B2136; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+main{max-width:1060px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:56px}
+.col{max-width:68ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,5.4vw,3.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,2.8vw,1.9rem);letter-spacing:-.01em}
+h3{font-size:1.05rem}
+p{margin:0}
+.stack{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.16rem;color:var(--ink)}
+.muted{color:var(--muted)}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+.formula{font-family:var(--mono);font-size:1.02rem;background:var(--soft);border-radius:6px;padding:12px 14px;overflow-x:auto;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.verdict-big{display:flex;flex-direction:column;gap:6px;border-left:3px solid var(--accent);padding-left:18px}
+.callout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.callout div{background:var(--soft);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.callout .big{font-family:var(--mono);font-size:1.5rem;font-weight:600;line-height:1.2}
+.callout small{color:var(--muted);font-size:.8rem;line-height:1.35}
+@media (max-width:560px){.callout{grid-template-columns:minmax(0,1fr)}}
+.verdict-big .num{white-space:nowrap;font-size:clamp(1.6rem,6.5vw,3.4rem);font-weight:600;color:var(--accent);line-height:1}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.controls{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label{font-size:.8rem;color:var(--muted);font-weight:500}
+input[type=number],select{font:inherit;font-family:var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:9.5rem}
+input[type=range]{width:min(320px,100%);accent-color:var(--accent)}
+button{font:inherit;font-size:.95rem;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:400}
+.pill{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.04em;padding:2px 9px;border-radius:999px}
+.pill.PERS{background:color-mix(in srgb,var(--pers) 16%,transparent);color:var(--pers)}
+.pill.TRANS{background:color-mix(in srgb,var(--trans) 16%,transparent);color:var(--trans)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-family:var(--body);font-weight:600;color:var(--muted);font-size:.78rem}
+td{font-family:var(--mono)}
+th:first-child,td:first-child{text-align:left}
+tr.hot td{color:var(--pers);font-weight:600}
+canvas{width:100%;display:block;border-radius:6px;background:var(--bg)}
+.chartbox{width:100%;overflow-x:auto}
+svg text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.84rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.digits{font-family:var(--mono);font-size:.86rem;line-height:1.9;word-spacing:.25em;color:var(--muted)}
+.digits b{color:var(--ink);font-weight:600}
+.status{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline;font-size:.92rem}
+.tag{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:4px;text-align:center}
+.tag.ok{background:color-mix(in srgb,var(--trans) 18%,transparent);color:var(--trans)}
+.tag.wip{background:color-mix(in srgb,var(--pers) 16%,transparent);color:var(--pers)}
+.tag.paper{background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.status h4{grid-column:1/-1;margin:.6rem 0 0;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+ol.proof{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:12px}
+footer{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<main>
+  <header class="hero">
+    <div class="stack">
+      <span class="eyebrow">Principia Fall 2026 · MathDB 373701</span>
+      <h1>The Vanishing Eight Percent</h1>
+      <p class="lede col">In 2026 James Hyman counted the powers b, b², b³, … for every base b up to 1000 and found that about 8% of them have leading digits that never settle into Benford's law. He conjectured the true share is 1 in 12. We prove that the share shrinks to zero at an exact rate, and the bounds are machine-checked in Lean.</p>
+    </div>
+    <div class="verdict-big" aria-live="polite">
+      <span class="eyebrow">Share of persistent θ at sample size N, for large N</span>
+      <span class="num">≈ 12 / (π² ln N)</span>
+      <span class="muted">At N = <span class="num" id="heroN" style="font-size:1rem;color:var(--ink)">10,000</span> the law gives <b class="mono" id="heroPct">13.2%</b><span id="heroExact"> (the exact share is 12.54%)</span>. At a billion it is 5.9%. It keeps falling.</span>
+    </div>
+  </header>
+
+  <section class="stack" aria-labelledby="s1">
+    <span class="eyebrow">1 · The phenomenon</span>
+    <h2 id="s1">Leading digits of bⁿ</h2>
+    <p class="col">The leading digits of bⁿ depend only on θ, the fractional part of log₁₀ b. Each power adds θ, so the digits follow the points θ, 2θ, 3θ, … wrapped around a circle. Weyl's theorem makes those points spread out evenly, which gives Benford's law. What matters for the sample size N is how evenly they have spread by the N-th power.</p>
+    <div class="panel">
+      <div class="controls">
+        <div class="field"><label for="base">Base b</label><input id="base" type="number" min="2" max="100000" value="2"></div>
+        <div class="field"><label for="nslider">Sample size N = <span id="nlabel" class="mono">10,000</span></label><input id="nslider" type="range" min="2" max="7" step="0.05" value="4"></div>
+        <div class="chips" aria-label="Example bases">
+          <button class="chip" data-b="2">2</button><button class="chip" data-b="3">3</button><button class="chip" data-b="7">7</button><button class="chip" data-b="99">99</button><button class="chip" data-b="1001">1001</button><button class="chip" data-b="999">999</button><button class="chip" data-b="31">31</button>
+        </div>
+      </div>
+      <div class="two">
+        <div class="stack">
+          <h3>The points nθ on the circle</h3>
+          <canvas id="circle" height="300" role="img" aria-label="Points n theta mod 1 drawn on a circle"></canvas>
+          <p class="muted" style="font-size:.86rem">Each dot is one power bⁿ, spiralling outward with n (up to 4,000 dots). A persistent base piles its dots onto a few spokes: the powers repeat a short pattern for the whole sample.</p>
+        </div>
+        <div class="stack">
+          <h3>First two digits of bⁿ</h3>
+          <div class="digits" id="digits"></div>
+          <p class="mono" id="thetaLine" style="font-size:.88rem"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="s2">
+    <span class="eyebrow">2 · Hyman's test</span>
+    <h2 id="s2">The resonance test</h2>
+    <p class="col">Write θ as a continued fraction. Its convergents p<sub>k</sub>/q<sub>k</sub> are the best fractions near θ, and the partial quotient a<sub>k+1</sub> measures how unusually close p<sub>k</sub>/q<sub>k</sub> is. Hyman calls the base <b>persistent</b> at sample size N if some convergent with q<sub>k</sub> ≤ N has a<sub>k+1</sub>·q<sub>k</sub> &gt; N ln N. Then the first N powers look almost periodic with period q<sub>k</sub>, and their multi-digit statistics stop improving as N grows.</p>
+    <div class="panel">
+      <div class="controls"><p id="verdictLine" style="font-size:1.05rem"></p></div>
+      <div class="tablewrap"><table id="cfTable" aria-label="Convergents of theta"></table></div>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="s3">
+    <span class="eyebrow">3 · Where persistent θ live</span>
+    <h2 id="s3">Under the Ford circles</h2>
+    <p class="col">Persistence needs θ to sit within about 1/(q·N ln N) of a fraction p/q with q ≤ N. Each fraction casts a tiny shadow on the line. The Ford circles below are drawn at the usual radius 1/(2q²); the shadows that count are far thinner, so the inset magnifies the shadow of θ's strongest convergent.</p>
+    <div class="panel">
+      <canvas id="ford" height="260" role="img" aria-label="Ford circles with theta marked"></canvas>
+      <canvas id="zoom" height="90" role="img" aria-label="Magnified persistence window around the strongest convergent"></canvas>
+      <p class="mono" id="zoomText" style="font-size:.86rem"></p>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="s4">
+    <span class="eyebrow">4 · The result</span>
+    <h2 id="s4">Persistence decays like 12/(π² ln N)</h2>
+    <p class="col">Add up the shadows. Each reduced fraction p/q with q ≤ N contributes a shadow of width about 2/(q·N ln N). There are φ(q) of them for each q, and the shadows never overlap. So the measure of persistent θ is squeezed between two explicit sums, both of which behave like 12/(π² ln N) because Σ φ(q)/q ≈ 6N/π². Hyman saw the number 12 and found it suggestive. It is the 12 of 12/π², and it comes with a ln N underneath. A finer count gives the next term as well: λ(S<sub>N</sub>) = 12/(π²(ln N + ½)), up to an error of order 1/ln³ N.</p>
+    <div class="panel">
+      <div class="legend">
+        <span style="--c:var(--accent)">12/(π² ln N)</span>
+        <span style="--c:var(--trans)">proved lower and upper bounds (dashed past 10⁶: S(N) ≈ 6N/π²)</span>
+        <span style="--c:var(--pers)">simulation (random θ)</span>
+        <span style="--c:var(--muted)">Hyman's conjectured 1/12</span>
+      </div>
+      <div class="chartbox"><svg id="law" viewBox="0 0 900 360" role="img" aria-label="Measure of persistent theta against N, with bounds and the 1/12 line" style="width:100%;height:auto"></svg></div>
+      <div class="controls">
+        <button id="mcBtn">Run 20,000 random θ at this N</button>
+        <p class="mono" id="mcOut" style="font-size:.9rem"></p>
+      </div>
+    </div>
+    <h3>Checked against Hyman's own survey</h3>
+    <p class="col">We applied Hyman's printed criterion (Corollary 3.16) to the convergent data in his published survey file, 996 bases at N = 10⁴. The count comes out higher than his reported label count. His survey labels follow an empirical decay fit rather than the printed test. Under the printed test the count lands inside our proved window.</p>
+    <div class="callout">
+      <div><span class="big" style="color:var(--muted)">84 / 996</span><small>labelled persistent in the survey (8.4%)</small></div>
+      <div><span class="big" style="color:var(--pers)">126 / 996</span><small>persistent under the printed criterion (12.7%). Our own 60-digit recount of b = 2…1000 gives the same 126.</small></div>
+      <div><span class="big" style="color:var(--accent)">10.8–13.2%</span><small>our proved window at N = 10⁴. The exact share, computed from 30.4 million intervals, is 12.539%. Counted by natural density it wobbles between 12.537% and 12.541%, so the density in Hyman's conjecture never settles, but only in the fifth decimal.</small></div>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="s5">
+    <span class="eyebrow">5 · A second finding</span>
+    <h2 id="s5">The convergent class is empty</h2>
+    <p class="col">Hyman's main theorem sorts bases into three regimes using the resonance ratio R = a<sub>k+1</sub>q<sub>k</sub>/N at the last convergent with q<sub>k</sub> ≤ N: convergent when R &lt; 1/ln N, persistent when R &gt; ln N, transitional in between. But R is always larger than ½. The next denominator q<sub>k+1</sub> = a<sub>k+1</sub>q<sub>k</sub> + q<sub>k−1</sub> exceeds N, and q<sub>k−1</sub> is at most a<sub>k+1</sub>q<sub>k</sub>, so a<sub>k+1</sub>q<sub>k</sub> &gt; N/2. Once ln N &gt; 2, no base can be convergent. Every base is persistent or transitional, and the transitional share tends to 100%.</p>
+    <div class="formula">R(b, N) = a<sub>k+1</sub>q<sub>k</sub> / N ≥ q<sub>k+1</sub> / (2N) &gt; ½ &gt; 1/ln N  for every irrational θ and every N ≥ 8</div>
+  </section>
+
+  <section class="stack" aria-labelledby="s6">
+    <span class="eyebrow">6 · Applications</span>
+    <h2 id="s6">A false-alarm check for Benford audits</h2>
+    <p class="col">Auditors test the first two digits of reported figures against Benford's law, and Nigrini's MAD rule calls the data nonconforming above 0.0022. Data that grows at a steady rate, such as compound interest, inflation-indexed prices or population counts, is a geometric sequence, so its digits follow θ = frac(log₁₀ r). The table runs the MAD test on the pure series itself. It fails when r multiplies to almost exactly a power of ten in a few steps: 6.8% growth is ×10 in 35 steps. Being persistent in Hyman's sense is not enough: 2.5% growth is persistent at 10,000 records and still conforms closely. Real ledgers mix many sequences, so treat a failure here as a reason to test the residuals before blaming the data.</p>
+    <div class="panel">
+      <div class="controls">
+        <div class="field"><label for="auditN">Number of records N</label>
+          <select id="auditN"><option value="100">100</option><option value="1000">1,000</option><option value="10000" selected>10,000</option><option value="100000">100,000</option><option value="1000000">1,000,000</option></select></div>
+        <div class="field"><label for="customR">Your growth rate (% per step)</label><input id="customR" type="number" step="0.01" value="4.5"></div>
+        <p class="muted" id="auditShare" style="font-size:.9rem"></p>
+      </div>
+      <div class="tablewrap"><table id="auditTable" aria-label="Growth rates and their verdicts"></table></div>
+    </div>
+  </section>
+
+  <section class="stack" aria-labelledby="s7">
+    <span class="eyebrow">7 · For the expert interview</span>
+    <h2 id="s7">The proof on one page</h2>
+    <div class="col stack">
+      <p>Let θ ∈ (0,1) be irrational with convergents p<sub>k</sub>/q<sub>k</sub>, write M = N ln N, and let S<sub>N</sub> be the persistent θ. Put S(N) = Σ<sub>q≤N</sub> φ(q)/q.</p>
+      <ol class="proof">
+        <li><b>Upper bound.</b> If a<sub>k+1</sub>q<sub>k</sub> &gt; M with q<sub>k</sub> ≤ N, then |θ − p<sub>k</sub>/q<sub>k</sub>| &lt; 1/(q<sub>k</sub>q<sub>k+1</sub>) &lt; 1/(q<sub>k</sub>M). So S<sub>N</sub> lies in the union of intervals of half-width 1/(qM) around reduced p/q with q ≤ N, and λ(S<sub>N</sub>) ≤ 2S(N)/(N ln N).</li>
+        <li><b>Lower bound.</b> If |θ − p/q| &lt; 1/(q(M + 2q)), Legendre's theorem makes p/q a convergent p<sub>k</sub>/q<sub>k</sub>. Since |θ − p<sub>k</sub>/q<sub>k</sub>| &gt; 1/(q<sub>k</sub>(q<sub>k+1</sub> + q<sub>k</sub>)), we get q<sub>k+1</sub> &gt; M + q<sub>k</sub>, hence a<sub>k+1</sub>q<sub>k</sub> &gt; M. These intervals are disjoint because |p/q − p′/q′| ≥ 1/(qq′). So λ(S<sub>N</sub>) ≥ 2S(N)/(N(ln N + 2)).</li>
+        <li><b>The constant.</b> Möbius inversion gives S(N) = 6N/π² + O(log N), so λ(S<sub>N</sub>)·ln N → 12/π².</li>
+        <li><b>No natural density</b> (the AI's original disproof). Membership depends only on frac(log₁₀ b), and a set of that kind gains members in some stretches of every decade and none in others, so its counting ratio keeps oscillating.</li>
+        <li><b>Empty convergent class.</b> a<sub>k+1</sub>q<sub>k</sub> ≥ q<sub>k+1</sub>/2 &gt; N/2 at the last convergent below N.</li>
+      </ol>
+      <p class="muted">Context: this is Kesten's problem (1958) and the Erdős–Szüsz–Turán problem at a shrinking scale 1/ln N. The classical results fix the scale; ours lets it shrink and gives bounds valid for every N.</p>
+    </div>
+    <div class="panel">
+      <h3>Lean status: all ten statements proved (Lean 4.35, Mathlib, standard axioms only)</h3>
+      <div class="status">
+        <span class="tag ok">PROVED</span><span>Upper bound λ(S<sub>N</sub>) ≤ 2S(N)/(N ln N)</span>
+        <span class="tag ok">PROVED</span><span>Lower bound λ(S<sub>N</sub>) ≥ 2S(N)/(N(ln N + 2))</span>
+        <span class="tag ok">PROVED</span><span>λ(S<sub>N</sub>) → 0</span>
+        <span class="tag ok">PROVED</span><span>Asymptotic λ(S<sub>N</sub>)·ln N → 12/π²</span>
+        <span class="tag ok">PROVED</span><span>The persistent bases have logarithmic density exactly λ(S<sub>N</sub>), for every N (Theorem A)</span>
+        <span class="tag ok">PROVED</span><span>No natural density for any N ≥ 3 (the AI's original disproof)</span>
+        <span class="tag ok">PROVED</span><span>The share of bases keeps oscillating by at least (1 − 10<sup>−L</sup>)(1 − λ) ≈ 2 ln 10·(1 − λ)/(N ln N)</span>
+        <span class="tag ok">PROVED</span><span>Hyman's convergent class is empty for N ≥ 8</span>
+        <span class="tag ok">PROVED</span><span>Bounded partial quotients ≤ ln N ⇒ never persistent</span>
+        <span class="tag ok">PROVED</span><span>Powers inherit persistence: among persistent θ, the share with pθ also persistent tends to 2/(p+1) for prime p (b ↦ b<sup>p</sup>), so two thirds for squares</span>
+        <h4>Proved in the paper, not in Lean</h4>
+        <span class="tag paper">PAPER</span><span>Closed form: λ(S<sub>N</sub>) = (12/π²)·Γ(ln N) + O(ln N/N), where Γ(L) = ∫<sub>L</sub><sup>∞</sup> log(1 + 1/(⌊x⌋+1)) dx/x, hence λ(S<sub>N</sub>) = 12/(π²(ln N + ½)) + O(1/ln³ N)</span>
+        <span class="tag paper">PAPER</span><span>Episode law: a typical base is persistent again and again, (12/π²)·ln ln X times up to X, with an error rate</span>
+        <span class="tag paper">PAPER</span><span>Upper bound on the oscillation: both natural densities are λ + O(1/ln³ N)</span>
+        <span class="tag wip">CONJECTURE</span><span>The oscillation equals (1 − lower density)(1 − 10<sup>−L</sup>) exactly; checked for every N ≤ 1200</span>
+      </div>
+      <p class="muted" style="font-size:.84rem">Proved statements: no <code>sorry</code>; Comparator checks each one against a proof-free statement file and finds only propext, Classical.choice and Quot.sound. Lean code: <a href="https://github.com/koopatroopa787/benford-persistence-373701">github.com/koopatroopa787/benford-persistence-373701</a>. Status as of 28 November 2026.</p>
+    </div>
+  </section>
+
+  <footer class="stack">
+    <p>By Kanishk Sachan and Akshita, for Principia Math Fall 2026 (MathDB 373701). Practical uses: <a href="applications.html">Applications: The Vanishing Eight Percent</a>.</p>
+    <p>Source: J. M. Hyman, <a href="https://arxiv.org/abs/2603.18243">Why Eight Percent of Benford Sequences Never Converge</a> (arXiv:2603.18243), Conjecture 3.17 and Theorem 3.13. Persistence criterion as in his Corollary 3.16, with the natural logarithm. The non-existence of a natural density was first found by the Principia AI solver.</p>
+    <p>Simulation points: uniform random θ, 20,000–40,000 samples each. Survey counts: Hyman's public data file, reclassified with his printed criterion. Everything else on this page is computed in your browser. Continued fractions of log₁₀ b use 60-digit arithmetic, so the verdicts stay exact up to N = 10⁷.</p>
+  </footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/decimal.js/10.4.3/decimal.min.js"></script>
+<script>
+(() => {
+const HP = typeof window.Decimal === "function";
+if (HP) Decimal.set({ precision: 60 });
+// theta = frac(log10 r) for a positive real r given as a decimal string; 60 digits when decimal.js loaded.
+function thetaOf(rStr) {
+  if (HP) { const l = Decimal.log10(new Decimal(rStr)); return l.minus(l.floor()); }
+  const l = Math.log10(+rStr); return l - Math.floor(l);
+}
+const num = t => (typeof t === "number" ? t : t.toNumber());
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const PI2 = Math.PI * Math.PI;
+
+// Continued-fraction convergents of theta with q_k <= N. Row k: p_k/q_k and a_{k+1}.
+// theta may be a Number (Monte Carlo) or a Decimal (exact-enough verdicts for real bases).
+function convergents(theta, N) {
+  const big = typeof theta !== "number";
+  let x = theta, pp = 1, p = 0, qp = 0, q = 1; const rows = [];
+  for (let i = 0; i < 64; i++) {
+    let a;
+    if (big) {
+      if (x.lt("1e-40")) break;
+      const y = Decimal.div(1, x), fa = y.floor(); x = y.minus(fa); a = fa.toNumber();
+    } else {
+      if (x < 1e-13) break;
+      const y = 1 / x; a = Math.floor(y); x = y - a;
+    }
+    rows.push({ k: i, p, q, a, prod: a * q });
+    const nq = a * q + qp, np = a * p + pp; qp = q; q = nq; pp = p; p = np;
+    if (q > N) break;
+  }
+  return rows;
+}
+function classify(theta, N) {
+  const rows = convergents(theta, N), M = N * Math.log(N);
+  const hit = rows.find(r => r.prod > M);
+  const last = rows[rows.length - 1];
+  return { rows, M, pers: !!hit, hit, R: last ? last.prod / N : NaN };
+}
+const frac = x => x - Math.floor(x);
+
+let N = 10000, b = 2;
+const nFromSlider = () => Math.round(Math.pow(10, +$("nslider").value));
+
+// ---- circle ----
+function sizeCanvas(c) {
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = +c.getAttribute("height");
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, w, h };
+}
+function drawCircle(theta, pers) {
+  const { ctx, w, h } = sizeCanvas($("circle"));
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2, R = Math.min(w, h) / 2 - 10, n = Math.min(N, 4000);
+  ctx.strokeStyle = css("--line"); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke();
+  ctx.fillStyle = pers ? css("--pers") : css("--trans");
+  for (let i = 1; i <= n; i++) {
+    const t = 2 * Math.PI * frac(i * theta), r = R * (0.15 + 0.85 * i / n);
+    ctx.fillRect(cx + r * Math.cos(t) - 1, cy - r * Math.sin(t) - 1, 2, 2);
+  }
+}
+function drawDigits(theta) {
+  const out = [];
+  for (let n = 1; n <= 36; n++) {
+    const m = Math.pow(10, frac(n * theta)), d2 = Math.floor(m * 10 + 1e-9);
+    out.push(n <= 12 ? `<b>${d2}</b>` : d2);
+  }
+  $("digits").innerHTML = out.join(" ");
+}
+
+// ---- table + verdict ----
+function renderCF(info) {
+  const { rows, M, pers, R } = info;
+  const head = `<tr><th>k</th><th>p<sub>k</sub>/q<sub>k</sub></th><th>a<sub>k+1</sub></th><th>a<sub>k+1</sub>·q<sub>k</sub></th><th>vs N ln N</th></tr>`;
+  $("cfTable").innerHTML = head + rows.map(r =>
+    `<tr class="${r.prod > M ? "hot" : ""}"><td>${r.k}</td><td>${r.p}/${fmt(r.q)}</td><td>${fmt(r.a)}</td><td>${fmt(r.prod)}</td><td>${(r.prod / M).toFixed(3)}×</td></tr>`).join("");
+  const v = pers ? "PERS" : "TRANS";
+  $("verdictLine").innerHTML = `Base <b class="mono">${b}</b> at N = <b class="mono">${fmt(N)}</b>: <span class="pill ${v}">${pers ? "PERSISTENT" : "TRANSITIONAL"}</span> &nbsp;<span class="muted">N ln N = ${fmt(Math.round(M))}. Resonance ratio R = ${R.toFixed(2)}, above ½ as it must be.</span>`;
+}
+
+// ---- Ford circles ----
+function gcd(a, c) { while (c) [a, c] = [c, a % c]; return a; }
+function drawFord(theta, info) {
+  const { ctx, w, h } = sizeCanvas($("ford"));
+  ctx.clearRect(0, 0, w, h);
+  const base = h - 18, sx = w, conv = new Set(info.rows.map(r => r.p + "/" + r.q));
+  ctx.strokeStyle = css("--line"); ctx.beginPath(); ctx.moveTo(0, base); ctx.lineTo(w, base); ctx.stroke();
+  for (let q = 1; q <= 40; q++) for (let p = 0; p <= q; p++) {
+    if (gcd(p, q) !== 1) continue;
+    const r = sx / (2 * q * q); if (r < 0.6) continue;
+    const isC = conv.has(p + "/" + q);
+    ctx.beginPath(); ctx.arc(p / q * sx, base - r, r, 0, 2 * Math.PI);
+    ctx.strokeStyle = isC ? css("--accent") : css("--line"); ctx.lineWidth = isC ? 2 : 1; ctx.stroke();
+  }
+  ctx.strokeStyle = info.pers ? css("--pers") : css("--trans"); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(theta * sx, 0); ctx.lineTo(theta * sx, base + 14); ctx.stroke();
+  ctx.fillStyle = css("--muted"); ctx.font = "11px " + css("--mono");
+  ctx.fillText("0", 2, h - 4); ctx.fillText("1", w - 10, h - 4); ctx.fillText("θ", Math.min(theta * sx + 4, w - 12), 12);
+
+  // zoom on the strongest convergent (largest a_{k+1} q_k relative to M)
+  const best = info.rows.reduce((m, r) => (r.prod > (m ? m.prod : -1) ? r : m), null);
+  const z = sizeCanvas($("zoom")); const zc = z.ctx; zc.clearRect(0, 0, z.w, z.h);
+  if (!best) return;
+  const halfW = 1 / (best.q * info.M), d = Math.abs(theta - best.p / best.q);
+  const span = Math.max(3 * halfW, 1.3 * d), mid = z.w / 2, scale = (z.w / 2 - 12) / span, y = z.h / 2;
+  zc.fillStyle = css("--soft"); zc.fillRect(mid - halfW * scale, y - 16, 2 * halfW * scale, 32);
+  zc.strokeStyle = css("--accent"); zc.lineWidth = 2; zc.beginPath(); zc.moveTo(mid, y - 22); zc.lineTo(mid, y + 22); zc.stroke();
+  const tx = mid + Math.sign(theta - best.p / best.q) * d * scale;
+  zc.strokeStyle = info.pers ? css("--pers") : css("--trans"); zc.beginPath(); zc.moveTo(tx, y - 30); zc.lineTo(tx, y + 30); zc.stroke();
+  zc.fillStyle = css("--muted"); zc.font = "11px " + css("--mono");
+  zc.fillText(`${best.p}/${best.q}`, mid + 4, y + 34 > z.h ? z.h - 2 : y + 34); zc.fillText("θ", tx + 4, 12);
+  const inside = d < halfW;
+  $("zoomText").textContent = `Strongest convergent ${best.p}/${fmt(best.q)}. Shadow half-width 1/(q·N ln N) = ${halfW.toExponential(2)}. θ is ${d.toExponential(2)} away, so it is ${inside ? "inside the shadow (persistent)" : "outside the shadow"}. Magnification ${scale.toExponential(1)}×.`;
+}
+
+// ---- law chart ----
+let phiS = null;
+function totientPrefix(maxN) {
+  const phi = new Int32Array(maxN + 1); for (let i = 0; i <= maxN; i++) phi[i] = i;
+  for (let i = 2; i <= maxN; i++) if (phi[i] === i) for (let j = i; j <= maxN; j += i) phi[j] -= phi[j] / i;
+  const S = new Float64Array(maxN + 1); for (let q = 1; q <= maxN; q++) S[q] = S[q - 1] + phi[q] / q;
+  return S;
+}
+const SIM = [[1e3, .163], [1e4, .127], [2e5, .0963], [1e6, .0866], [1e8, .0662]];
+function drawLaw() {
+  if (!phiS) phiS = totientPrefix(1000000);
+  const W = Math.max(300, Math.min(900, Math.round($("law").parentNode.clientWidth || 900))), H = W < 600 ? 280 : 360, L = W < 600 ? 40 : 56, Rm = W < 600 ? 10 : 20;
+  $("law").setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const T = 16, B = 40, x0 = 2, x1 = 8, ymax = .30;
+  const X = n => L + (Math.log10(n) - x0) / (x1 - x0) * (W - L - Rm), Y = v => T + (1 - v / ymax) * (H - T - B);
+  const path = (f, e0 = x0, e1 = x1) => { let d = ""; for (let e = e0; e <= e1 + 1e-9; e += 0.02) { const n = Math.pow(10, e), v = f(n); if (v == null || !isFinite(v)) continue; d += (d ? "L" : "M") + X(n).toFixed(1) + "," + Y(Math.min(v, ymax)).toFixed(1); } return d; };
+  const Sfun = n => n <= 1e6 ? phiS[Math.floor(n)] : null;
+  let s = "";
+  for (let v = 0; v <= ymax + 1e-9; v += .05) s += `<line x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v * 100)}%</text>`;
+  for (let e = x0; e <= x1; e++) s += `<text x="${X(10 ** e)}" y="${H - 16}" text-anchor="middle">10${["⁰","¹","²","³","⁴","⁵","⁶","⁷","⁸"][e]}</text>`;
+  s += `<text x="${(L + W - Rm) / 2}" y="${H - 2}" text-anchor="middle">sample size N</text>`;
+  s += `<line x1="${L}" x2="${W - Rm}" y1="${Y(1 / 12)}" y2="${Y(1 / 12)}" stroke="var(--muted)" stroke-dasharray="6 5"/><text x="${W - Rm}" y="${Y(1 / 12) - 6}" text-anchor="end">Hyman: 1/12</text>`;
+  const lo = S => n => 2 * S(n) / (n * (Math.log(n) + 2)), hi = S => n => 2 * S(n) / (n * Math.log(n)), Sasy = n => 6 * n / PI2;
+  for (const g of [lo, hi]) {
+    s += `<path d="${path(g(n => Sfun(n) ?? NaN), x0, 6)}" fill="none" stroke="var(--trans)" stroke-width="1.5"/>`;
+    s += `<path d="${path(g(Sasy), 6, x1)}" fill="none" stroke="var(--trans)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  }
+  s += `<path d="${path(n => 12 / (PI2 * Math.log(n)))}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+  for (const [n, v] of SIM) s += `<circle cx="${X(n)}" cy="${Y(v)}" r="5" fill="var(--pers)"/>`;
+  s += `<line x1="${X(N)}" x2="${X(N)}" y1="${T}" y2="${H - B}" stroke="var(--accent)" stroke-opacity=".35"/>`;
+  $("law").innerHTML = s;
+}
+function monteCarlo() {
+  const M = 20000; let c = 0;
+  for (let i = 0; i < M; i++) if (classify(Math.random(), N).pers) c++;
+  const p = c / M, se = Math.sqrt(p * (1 - p) / M);
+  const S = N <= 1e6 ? phiS[N] : 6 * N / PI2;
+  $("mcOut").textContent = `N = ${fmt(N)}: ${(100 * p).toFixed(2)}% persistent (±${(200 * se).toFixed(2)} at 2 s.e.). Proved bounds${N > 1e6 ? " (≈)" : ""} ${(200 * S / (N * (Math.log(N) + 2))).toFixed(2)}% to ${(200 * S / (N * Math.log(N))).toFixed(2)}%. 12/(π² ln N) = ${(1200 / (PI2 * Math.log(N))).toFixed(2)}%.`;
+}
+
+// ---- audit table ----
+const RATES = [["1% growth", "1.01"], ["2% growth", "1.02"], ["2.5% growth", "1.025"], ["3% growth", "1.03"], ["5% growth", "1.05"], ["6.8% growth", "1.068"], ["7% growth", "1.07"], ["10% growth", "1.10"], ["12.2% growth", "1.122"], ["25% growth", "1.25"], ["Doubling", "2"], ["Tripling", "3"]];
+// Nigrini MAD of the first-two-digit frequencies of r, r^2, ..., r^n against Benford.
+function madPure(th, n) {
+  const c = new Float64Array(90);
+  for (let k = 1; k <= n; k++) { let d = Math.floor(Math.pow(10, (k * th) % 1 + 1) + 1e-12); if (d > 99) d = 99; c[d - 10]++; }
+  let sum = 0; for (let i = 0; i < 90; i++) sum += Math.abs(c[i] / n - Math.log10(1 + 1 / (i + 10)));
+  return sum / 90;
+}
+function renderAudit() {
+  const n = +$("auditN").value, cs = $("customR").value.trim(), custom = +cs;
+  const list = RATES.slice();
+  if (cs && isFinite(custom) && custom > -100 && custom !== 0)
+    list.unshift([`Your rate ${cs}%`, HP ? new Decimal(cs).div(100).plus(1).toString() : String(1 + custom / 100)]);
+  const head = `<tr><th>Series</th><th>MAD of pure series</th><th>Nigrini verdict</th><th>Hyman-persistent?</th><th>Resonant fraction</th><th>θ = frac(log₁₀ r)</th></tr>`;
+  $("auditTable").innerHTML = head + list.map(([name, r]) => {
+    const thD = thetaOf(r), th = num(thD);
+    if (th < 1e-12 || th > 1 - 1e-12) return `<tr><td>${name}</td><td colspan="4" style="text-align:left">power of 10: the leading digit never changes</td><td>${th.toFixed(6)}</td></tr>`;
+    const info = classify(thD, n), m = madPure(th, n);
+    const top = info.rows.reduce((acc, x) => (x.prod > (acc ? acc.prod : -1) ? x : acc), null);
+    const cat = m <= 0.0012 ? "close" : m <= 0.0018 ? "acceptable" : m <= 0.0022 ? "marginal" : "nonconforming";
+    return `<tr${m > 0.0022 ? ' class="hot"' : ""}><td>${name}</td><td>${m.toFixed(5)}</td><td><span class="pill ${m > 0.0022 ? "PERS" : "TRANS"}">${cat}</span></td><td>${info.pers ? "yes" : "no"}</td><td>${top ? top.p + "/" + fmt(top.q) : "–"}</td><td>${th.toFixed(6)}</td></tr>`;
+  }).join("");
+  const measured = { 1000: "11.3%", 10000: "1.0%", 100000: "0.13%" }[n];
+  $("auditShare").textContent = `With ${fmt(n)} records: about ${(1200 / (PI2 * Math.log(n))).toFixed(1)}% of growth rates are Hyman-persistent (proved law)` + (measured ? `, but only ${measured} fail the MAD test (simulation).` : ".");
+}
+
+function update() {
+  N = nFromSlider(); b = Math.max(2, Math.floor(+$("base").value || 2));
+  $("nlabel").textContent = fmt(N); $("heroN").textContent = fmt(N);
+  $("heroPct").textContent = (1200 / (PI2 * Math.log(N))).toFixed(1) + "%";
+  { const ex = {100: "23.99", 1000: "16.45", 10000: "12.54"}[N]; $("heroExact").textContent = ex ? ` (the exact share is ${ex}%)` : ""; }
+  const thD = thetaOf(String(b)), theta = num(thD);
+  if (theta < 1e-12 || theta > 1 - 1e-12) { $("verdictLine").textContent = `b = ${b} is a power of 10, so θ = 0 and its leading digit never changes. Pick another base.`; $("cfTable").innerHTML = ""; return; }
+  const info = classify(thD, N);
+  $("thetaLine").textContent = `θ = frac(log₁₀ ${b}) = ${HP ? thD.toFixed(20) : theta.toFixed(12)}`;
+  drawCircle(theta, info.pers); drawDigits(theta); renderCF(info); drawFord(theta, info); drawLaw();
+}
+$("nslider").addEventListener("input", update);
+$("base").addEventListener("input", update);
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { $("base").value = c.dataset.b; update(); }));
+$("mcBtn").addEventListener("click", monteCarlo);
+$("auditN").addEventListener("change", renderAudit);
+$("customR").addEventListener("input", renderAudit);
+window.addEventListener("resize", update);
+const mq = window.matchMedia("(prefers-color-scheme: dark)"); mq.addEventListener && mq.addEventListener("change", update);
+new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+update(); renderAudit();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,231 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Applications: The Vanishing Eight Percent</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: the explainer's companion. One reading column (~70ch); tables and the chart get full width. */
+:root{
+  --bg:#F6F7FA; --surface:#FFFFFF; --ink:#141A2E; --muted:#5B6378; --line:#DDE1EA;
+  --accent:#2747D8; --pers:#C2410C; --trans:#0F766E; --soft:#EEF1F8;
+  --display:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1120; --surface:#151A2C; --ink:#E7EAF3; --muted:#98A0B5; --line:#283049;
+  --accent:#7D93FF; --pers:#FB8A4C; --trans:#3CC4B4; --soft:#1B2136; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0D1120; --surface:#151A2C; --ink:#E7EAF3; --muted:#98A0B5; --line:#283049;
+  --accent:#7D93FF; --pers:#FB8A4C; --trans:#3CC4B4; --soft:#1B2136; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+main{max-width:960px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:52px}
+section,header{display:flex;flex-direction:column;gap:14px;min-width:0}
+.col,section>p,section>ul,section>ol{max-width:70ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,2.8vw,1.85rem);letter-spacing:-.01em}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.12rem}
+.muted{color:var(--muted)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.formula{font-family:var(--mono);font-size:1rem;background:var(--soft);border-radius:6px;padding:12px 14px;overflow-x:auto;white-space:nowrap;max-width:100%}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;max-width:none}
+.tools li{background:var(--soft);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tools b{font-family:var(--display);font-size:1.05rem}
+.tools span{font-size:.92rem;color:var(--muted);line-height:1.5}
+@media (max-width:760px){.tools{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--muted);font-size:.78rem}
+td{font-family:var(--mono)}
+th:first-child,td:first-child{text-align:left}
+td.bad{color:var(--pers);font-weight:600}
+td.wrap{white-space:normal;font-family:var(--body);text-align:left;min-width:16ch}
+.note{font-size:.84rem;color:var(--muted)}
+.chartbox{overflow-x:auto}
+.chartbox svg{display:block;width:100%;min-width:560px;height:auto}
+svg text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.84rem;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.limits li b{font-weight:600}
+footer{font-size:.84rem;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<main>
+  <header>
+    <span class="eyebrow">Principia Fall 2026 · MathDB 373701 · Kanishk Sachan and Akshita</span>
+    <h1>Applications: The Vanishing Eight Percent</h1>
+    <p class="lede col">Hyman's "eight percent" worry, that steady growth makes data fail Benford tests, is real but much smaller than feared, and it shrinks with sample size at a rate we can now state. Our theorem puts the share of persistent growth rates at about 12/(π²(ln N + ½)); at 10,000 records the exact share is 12.54%. The share that would actually fail an auditor's first-two-digit test falls far faster: about 1% at 10,000 records and about 0.13% at 100,000 under Nigrini's MAD rule.</p>
+    <p class="col muted">Companion to the interactive explainer, <a href="exposition.html">The Vanishing Eight Percent</a>. The results give three practical tools:</p>
+    <ol class="tools">
+      <li><b>Audits</b><span>A one-line test that says in advance which growth rates will trip a Benford first-two-digit test, so a structural pattern is not mistaken for fraud.</span></li>
+      <li><b>Multipliers</b><span>For anyone who spreads points with a fixed multiplier (Kronecker sequences, Fibonacci hashing, golden-angle layouts): the odds that a random multiplier is badly resonant at scale N, and a certificate that bounded-quotient multipliers such as the golden ratio never are.</span></li>
+      <li><b>Reuse of the 2026 survey</b><span>The published labels (84 of 996 persistent) differ from the paper's own test (126 of 996). Anyone citing the survey's categories should use the corrected counts, and should know the "convergent" category is empty for N ≥ 8.</span></li>
+    </ol>
+  </header>
+
+  <section aria-labelledby="s1">
+    <span class="eyebrow">1 · Audits</span>
+    <h2 id="s1">Which growth rates trip a Benford test</h2>
+    <p>A series that grows by a fixed factor r per step fails a first-two-digit Benford test only when r multiplies to almost exactly a power of ten in a small number of steps q. Being persistent in Hyman's sense is not enough. Auditors routinely run these tests on ledgers, invoices and reported statistics, and Nigrini's MAD rule calls first-two-digit data nonconforming above 0.0022 (<a href="https://macsphere.mcmaster.ca/bitstreams/17f8da08-1f89-4632-9d04-c23391671bee/download">Bowman 2016</a>, quoting Nigrini 2012; also <a href="https://arxiv.org/pdf/2202.05237">Severe Testing of Benford's Law</a>).</p>
+    <p><b>Why.</b> Put θ = frac(log₁₀ r). If |qθ − p| is tiny, then r<sup>q</sup> ≈ 10<sup>p</sup>, so the series repeats the same q mantissas, drifting by |qθ − p| each cycle. It stays locked for about L = 1/|qθ − p| steps. While it is locked, the 90 two-digit bins see only q distinct values. With q up to about 140, that coarse pattern is visible to the MAD test: a lock on q spokes gives an expected MAD of about 1/(3q), which is above the 0.0022 threshold only for q ≤ 143.</p>
+    <div class="panel">
+      <div class="tablewrap">
+        <table aria-label="MAD for pure growth series">
+          <thead><tr><th>Growth per step</th><th>Locks to p/q</th><th>Lock length L (steps)</th><th>MAD at N = 10³</th><th>MAD at N = 10⁴</th><th>MAD at N = 10⁵</th><th>Hyman-persistent at</th></tr></thead>
+          <tbody>
+            <tr><td>1%</td><td>0/1</td><td>231</td><td>0.00115</td><td>0.00011</td><td>0.00002</td><td>10⁵</td></tr>
+            <tr><td>2.5%</td><td>4/373</td><td>≈ 560,000</td><td>0.00109</td><td>0.00087</td><td>0.00077</td><td>10³, 10⁴</td></tr>
+            <tr><td>5%</td><td>1/47</td><td>244</td><td>0.00062</td><td>0.00011</td><td>0.00001</td><td>none of these</td></tr>
+            <tr><td>6.8%</td><td>1/35</td><td>162,449</td><td class="bad">0.01077</td><td class="bad">0.01006</td><td class="bad">0.00390</td><td>10³, 10⁴</td></tr>
+            <tr><td>12.2%</td><td>1/20</td><td>7,000</td><td class="bad">0.01269</td><td class="bad">0.00274</td><td>0.00021</td><td>10³, 10⁴</td></tr>
+            <tr><td>Doubling</td><td>28/93</td><td>238</td><td>0.00062</td><td>0.00005</td><td>0.00001</td><td>none of these</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Highlighted = nonconforming (MAD &gt; 0.0022). Each series is r, r², …, r<sup>N</sup>, computed with 60-digit θ.</p>
+    </div>
+    <p>Three things stand out:</p>
+    <ul>
+      <li><b>Persistent is not the same as flagged.</b> 2.5% growth is persistent at 10⁴ yet conforms closely, because its resonance has q = 373, too fine for 90 bins. 1% growth becomes persistent at 10⁵ and still conforms.</li>
+      <li><b>Small q is what gets flagged.</b> 6.8% (×10 in 35 steps) and 12.2% (×10 in 20 steps) fail badly. They keep failing until N is a few times L.</li>
+      <li><b>χ² is different.</b> The χ² test's power grows with N, so it eventually catches finer locks: 2.5% growth gives χ² = 944 at N = 10⁵ against a 5% critical value of 112.0 (89 degrees of freedom). This is the large-sample oversensitivity that led Nigrini to recommend MAD.</li>
+    </ul>
+    <p>The rates to watch are the ones that reach ×10 in a whole number of steps: 25.9% (10 steps), 21.2% (12), 16.6% (15), 12.2% (20), 9.65% (25), 7.98% (30), 6.80% (35), 4.71% (50) and 2.33% (100).</p>
+    <p><b>How often, across all rates.</b> For a growth rate drawn at random (θ uniform), we measured how often each alarm fires. For each tenfold increase in N, Hyman-persistence falls only about 1.3× (like 1/ln N), χ² rejections fall about 2.5× (close to 1/√N), and MAD nonconformity falls about 11× and then 8×. Restricting to realistic growth rates (0–20% per step) gives the same picture: 11.7%, 1.15% and 0.25% MAD failures. At realistic audit sizes, pure growth almost never causes a MAD false alarm. At N ≥ 10⁴ it causes fewer χ² rejections than the test's own 5% false-positive rate on truly random Benford data.</p>
+    <div class="panel">
+      <h3>MAD false alarms from pure growth fall 11×, then 8×, per decade of N</h3>
+      <p class="note">Share of random growth rates whose pure series is flagged, log scale. Persistence itself barely moves.</p>
+      <div class="legend"><span style="--c:var(--pers)">MAD nonconforming</span><span style="--c:var(--muted)">Persistent (law)</span><span style="--c:var(--accent)">χ² rejects</span></div>
+      <div class="chartbox">
+        <svg viewBox="0 0 760 290" role="img" aria-label="Alarm rates at N = 1,000, 10,000 and 100,000. Persistent 17.6, 13.2, 10.6 percent. Chi-squared rejects 8.53, 3.55, 1.36 percent. MAD nonconforming 11.28, 1.02, 0.13 percent.">
+          <g stroke="var(--line)" stroke-width="1">
+            <line x1="80" x2="560" y1="62.9" y2="62.9"/><line x1="80" x2="560" y1="152.9" y2="152.9"/><line x1="80" x2="560" y1="242.9" y2="242.9"/>
+          </g>
+          <text x="72" y="66.9" text-anchor="end">10%</text><text x="72" y="156.9" text-anchor="end">1%</text><text x="72" y="246.9" text-anchor="end">0.1%</text>
+          <line x1="80" x2="560" y1="90" y2="90" stroke="var(--muted)" stroke-dasharray="5 4"/>
+          <text x="556" y="84" text-anchor="end">5% = χ² false-positive rate on random data</text>
+          <polyline points="80,40.8 320,52.1 560,60.7" fill="none" stroke="var(--muted)" stroke-width="2"/>
+          <polyline points="80,69.2 320,103.4 560,140.9" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <polyline points="80,58.2 320,152.2 560,232.7" fill="none" stroke="var(--pers)" stroke-width="3"/>
+          <g fill="var(--muted)"><circle cx="80" cy="40.8" r="4.5"><title>Persistent, N = 1,000: 17.6%</title></circle><circle cx="320" cy="52.1" r="4.5"><title>Persistent, N = 10,000: 13.2%</title></circle><circle cx="560" cy="60.7" r="4.5"><title>Persistent, N = 100,000: 10.6%</title></circle></g>
+          <g fill="var(--accent)"><circle cx="80" cy="69.2" r="4.5"><title>χ² rejects, N = 1,000: 8.53%</title></circle><circle cx="320" cy="103.4" r="4.5"><title>χ² rejects, N = 10,000: 3.55%</title></circle><circle cx="560" cy="140.9" r="4.5"><title>χ² rejects, N = 100,000: 1.36%</title></circle></g>
+          <g fill="var(--pers)"><circle cx="80" cy="58.2" r="4.5"><title>MAD, N = 1,000: 11.28%</title></circle><circle cx="320" cy="152.2" r="4.5"><title>MAD, N = 10,000: 1.02%</title></circle><circle cx="560" cy="232.7" r="4.5"><title>MAD, N = 100,000: 0.13%</title></circle></g>
+          <text x="572" y="64.7">Persistent 10.6%</text>
+          <text x="572" y="144.9">χ² rejects 1.36%</text>
+          <text x="572" y="236.7" style="fill:var(--pers);font-weight:600">MAD 0.13%</text>
+          <text x="80" y="276" text-anchor="middle">N = 1,000</text><text x="320" y="276" text-anchor="middle">N = 10,000</text><text x="560" y="276" text-anchor="middle">N = 100,000</text>
+        </svg>
+      </div>
+      <p class="note">mc.py Monte Carlo: 20,000 / 6,000 / 30,000 random θ at N = 10³ / 10⁴ / 10⁵; persistence line = asymptotic law 12/(π² ln N). The χ² line falls below the test's own 5% false-positive rate before N = 10⁴.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="s2">
+    <span class="eyebrow">2 · Multipliers</span>
+    <h2 id="s2">Spreading points with nθ</h2>
+    <p>The same sequence nθ mod 1 drives several working tools, so our law prices the risk of picking a bad multiplier.</p>
+    <ul>
+      <li><b>Kronecker and Weyl sequences</b> in quasi-Monte Carlo integration and rank-1 lattice rules.</li>
+      <li><b>Fibonacci (multiplicative) hashing</b>, where a key k goes to the slot ⌊m·frac(kθ)⌋.</li>
+      <li><b>Golden-angle layouts</b>, such as sunflower-style point sets and Fibonacci points on a sphere.</li>
+    </ul>
+    <p>A persistent multiplier stacks its first N points onto q spokes for the whole run, which is the picture in Section 1 of the <a href="exposition.html">explainer</a>. By the three-distance theorem the gaps between points then become very uneven.</p>
+    <p><b>Risk of a random multiplier.</b> By Theorem B, a uniformly random θ is persistent at scale N with probability between 2S(N)/(N(ln N + 2)) and 2S(N)/(N ln N), which is about 12/(π²(ln N + ½)). That is roughly 10.5% for N = 2¹⁶, 8.5% for N = 2²⁰ and 5.4% for N = 2³². The risk is too high to ignore: a randomly chosen multiplier should have its continued fraction checked.</p>
+    <p><b>A certificate for good multipliers.</b> If every partial quotient of θ is at most A, then a<sub>k+1</sub>q<sub>k</sub> ≤ A·N &lt; N ln N once N &gt; e<sup>A</sup>. So θ is never persistent from that point on.</p>
+    <ul>
+      <li>The golden ratio has A = 1, so it is never persistent for N ≥ 3.</li>
+      <li>√2 has A = 2, so it is never persistent for N ≥ 8.</li>
+      <li>Any quadratic irrational has periodic, bounded quotients, so it gets a finite certificate.</li>
+    </ul>
+    <p>This gives a precise version of the folklore that the golden ratio is the safest multiplier.</p>
+  </section>
+
+  <section aria-labelledby="s3">
+    <span class="eyebrow">3 · Survey data</span>
+    <h2 id="s3">Reusing the 2026 survey</h2>
+    <p>Anyone who reuses the survey's categories should take the counts from the printed criterion, not from the published labels: 126 of 996 bases are persistent at N = 10⁴, not 84. The labels in the survey's data file follow an empirical decay fit. The printed Corollary 3.16 test gives a different split.</p>
+    <div class="panel">
+      <div class="tablewrap">
+        <table aria-label="Survey categories at N = 10^4">
+          <thead><tr><th>Category at N = 10⁴</th><th>Survey labels</th><th>Printed criterion</th><th style="text-align:left">Our check</th></tr></thead>
+          <tbody>
+            <tr><td>Convergent</td><td>774</td><td>0</td><td class="wrap">empty for every N ≥ 8 (proved)</td></tr>
+            <tr><td>Transitional</td><td>138</td><td>870</td><td class="wrap">share tends to 100%</td></tr>
+            <tr><td>Persistent</td><td>84 (8.4%)</td><td>126 (12.7%)</td><td class="wrap">126 in our own 60-digit recount; proved window 10.8–13.2%; exact share 12.54%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>The "convergent" regime of Theorem 3.13 can never occur, because the resonance ratio always exceeds ½. So the three-way classification is really two-way, and almost every base is transitional for large N. We state this as a correction to a careful paper, and the paper's main idea still stands: resonance with a continued-fraction convergent is the right lens.</p>
+  </section>
+
+  <section aria-labelledby="s4">
+    <span class="eyebrow">4 · Checklist</span>
+    <h2 id="s4">Before calling a failed test manipulation</h2>
+    <p>Before reading a failed first-two-digit test on growth-driven data as manipulation:</p>
+    <ol>
+      <li>Estimate the per-step growth factor r and the record count N. Compute θ = frac(log₁₀ r) to at least 20 digits.</li>
+      <li><b>Benchmark.</b> Run the same test on the pure series r, r², …, r<sup>N</sup>. If that series already fails, growth alone explains the failure. Test the residuals after removing the trend before drawing conclusions.</li>
+      <li><b>Quick screen.</b> Look for a whole number of steps q up to about 140 with r<sup>q</sup> close to a power of ten, 10<sup>p</sup>, and compute the drift s = N·|qθ − p|. A series locked on q spokes has expected MAD (2/(90q))·Σ fᵢ(1 − fᵢ), where fᵢ = frac(q·wᵢ) and wᵢ are the widths of the 90 Benford bins. That is about 1/(3q), and it exceeds the 0.0022 threshold only for q ≤ 143. Score each small q by this expected MAD, discounted for drift. In two independent simulations this derived screen caught at least 99.7% of MAD failures at N = 10³ and 10⁴, and 65–71% of its flags were real failures. An earlier hand-set score, 0.3/q, caught about 99% but only 38–45% of its flags were real. Either way, confirm with step 2.</li>
+      <li>If you use χ² at large N, run step 2 with χ² as well, or switch to MAD. χ² picks up locks with q up to about √N.</li>
+      <li>To choose a multiplier for hashing or point sets, use one with small partial quotients. A multiplier with every quotient at most A is safe for every N &gt; e<sup>A</sup>.</li>
+    </ol>
+    <p>The false-alarm checker in Section 6 of the <a href="exposition.html">explainer</a> runs step 2 for any rate and N.</p>
+  </section>
+
+  <section aria-labelledby="s5">
+    <span class="eyebrow">5 · Limits</span>
+    <h2 id="s5">What is proved and what is measured</h2>
+    <p>All ten Lean statements are proved and checked by Comparator (standard axioms only): Theorem B (upper and lower bounds), the fact that the measure tends to 0, the 12/π² limit, the log density of bases (Theorem A), the empty convergent class, the bounded-quotient certificate, the lower bound on the oscillation, the powers law and the AI's no-density theorem. The audit rates and lock rules are measured, not proved. The Lean code is public at <a href="https://github.com/koopatroopa787/benford-persistence-373701">github.com/koopatroopa787/benford-persistence-373701</a>.</p>
+    <ul class="limits">
+      <li><b>What is proved.</b> The bounds on the measure of persistent θ, the limit 12/π², the fact that the log density of bases equals that measure, R &gt; ½ (so the convergent class is empty), and the bounded-quotient certificate in Section 2. All are in Lean. The lower bound on how much the natural share of bases oscillates is in Lean too. So is the powers law: for prime p, the share of persistent θ whose p-th multiple is also persistent tends to 2/(p+1). The upper bound on the oscillation, the episode law, the rate in the powers law and the closed form λ(S<sub>N</sub>) = 12/(π²(ln N + ½)) + O(1/ln³ N) are proved on paper only.</li>
+      <li><b>What is measured.</b> The MAD and χ² alarm rates (Monte Carlo over random θ) and the lock-length heuristic. The decay factors are measured at three sample sizes, not derived. At N = 10⁵ the MAD rate is 152 failures in 120,000 draws pooled over six seeds from both team members: 0.13%, 95% interval 0.11–0.15%. Single runs ranged from 0.06% to 0.17%, which is why one run is not enough.</li>
+      <li><b>Measure, not counting.</b> The law is about θ drawn uniformly, which matches bases drawn by log density. For bases counted up to B at fixed N, the natural density does not exist (the AI's original result), so "the share of bases" needs that qualifier. The failure is tiny, though. At N = 10⁴ the persistent set is an exact union of 30.4 million intervals with measure 0.125389, and the natural share of bases oscillates between 0.125367 and 0.125411. The density misses existing only in the fifth decimal.</li>
+      <li><b>Idealized data.</b> Real ledgers mix many sequences, noise and rounding. The audit section covers the pure-growth component only, which is why the checklist ends with testing residuals.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="s6">
+    <span class="eyebrow">6 · Reproducibility</span>
+    <h2 id="s6">Reproducibility and sources</h2>
+    <p>Every number above comes from short Python scripts in the team repo. The three below are under experiments/applications/; the derived screen is checked by experiments/round5_check.py, and experiments/applications/recheck_pred.py re-runs the hand-set screen on fresh seeds. The exact measure at N = 10⁴ comes from experiments/task2_density.py.</p>
+    <div class="panel">
+      <div class="tablewrap">
+        <table aria-label="Scripts">
+          <thead><tr><th>Script</th><th style="text-align:left">What it produces</th><th style="text-align:left">Precision and seed</th></tr></thead>
+          <tbody>
+            <tr><td>audit.py</td><td class="wrap">Section 1 table: verdicts, MAD and χ² for 12 growth rates at N = 10³, 10⁴, 10⁵</td><td class="wrap">θ to 60 digits (Python Decimal)</td></tr>
+            <tr><td>mc.py</td><td class="wrap">Alarm rates for random θ: 20,000 / 6,000 / 30,000 draws, with 95% intervals</td><td class="wrap">numpy, seed 373701</td></tr>
+            <tr><td>pred.py</td><td class="wrap">Earlier hand-set lock screen, tested against simulation (superseded by the derived screen)</td><td class="wrap">numpy, seed 7</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <ul>
+      <li>J. M. Hyman, <a href="https://arxiv.org/abs/2603.18243">Why Eight Percent of Benford Sequences Never Converge</a>, arXiv:2603.18243 (Theorem 3.13, Corollary 3.16, Conjecture 3.17, and the survey data file).</li>
+      <li>MAD thresholds for first-two digits (0.0012 / 0.0018 / 0.0022): <a href="https://macsphere.mcmaster.ca/bitstreams/17f8da08-1f89-4632-9d04-c23391671bee/download">Bowman, Contributions to the Testing of Benford's Law (2016)</a>, quoting Nigrini, <em>Benford's Law</em> (Wiley, 2012); <a href="https://arxiv.org/pdf/2202.05237">Severe Testing of Benford's Law</a>.</li>
+      <li>Interactive explainer with the live checker: <a href="exposition.html">The Vanishing Eight Percent</a>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Kanishk Sachan and Akshita · Principia Math Fall 2026 · MathDB 373701</span>
+    <span>Status as of 28 November 2026.</span>
+  </footer>
+</main>
+
+</body></html>
